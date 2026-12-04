@@ -30,10 +30,48 @@
             link.target = '_blank';
             link.rel = 'noopener';
             link.textContent = '전체 공정표 열기';
-            heading.append(title, link);
+            const controls = document.createElement('div');
+            controls.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px';
             const frame = document.createElement('iframe');
             frame.title = '공정관리 공정표 · 오늘부터 7일';
-            frame.src = scheduleUrl + '?view=briefing';
+            frame.src = scheduleUrl + '?view=briefing&layout=scroll';
+            const scroll = document.createElement('button');
+            scroll.type = 'button';
+            const label = '자동 스크롤';
+            scroll.textContent = label + ' 꺼짐';
+            scroll.setAttribute('aria-pressed', 'false');
+            controls.append(scroll, link);
+            heading.append(title, controls);
+            let enabled = false;
+            let timer;
+            let bottomSince = 0;
+            let paused = false;
+            frame.addEventListener('pointerenter', () => { paused = true; });
+            frame.addEventListener('pointerleave', () => { paused = false; });
+            scroll.addEventListener('click', () => {
+                enabled = !enabled;
+                scroll.setAttribute('aria-pressed', String(enabled));
+                scroll.textContent = label + (enabled ? ' 켜짐' : ' 꺼짐');
+                window.clearInterval(timer);
+                bottomSince = 0;
+                if (!enabled) return;
+                timer = window.setInterval(() => {
+                    if (paused || document.hidden || !frame.getClientRects().length) {
+                        bottomSince = 0;
+                        return;
+                    }
+                    const target = frame.contentDocument?.scrollingElement;
+                    const limit = target ? target.scrollHeight - target.clientHeight : 0;
+                    if (limit < 1) return;
+                    if (target.scrollTop < limit - 1) {
+                        bottomSince = 0;
+                        target.scrollTop += 1;
+                    } else {
+                        bottomSince ||= Date.now();
+                        if (Date.now() - bottomSince >= 2500) target.scrollTop = 0;
+                    }
+                }, 45);
+            });
             schedule.append(heading, frame);
             const layout = document.createElement('div');
             layout.className = 'briefing-split';
