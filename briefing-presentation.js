@@ -34,7 +34,7 @@
             controls.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px';
             const frame = document.createElement('iframe');
             frame.title = '공정관리 공정표 · 오늘부터 7일';
-            frame.src = scheduleUrl + '?view=briefing&layout=fixed-dates';
+            frame.src = scheduleUrl + '?view=briefing&layout=fixed-dates&v=shared-areas';
             const scroll = document.createElement('button');
             scroll.type = 'button';
             const label = '자동 스크롤';
