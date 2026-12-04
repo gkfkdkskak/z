@@ -1,0 +1,48 @@
+
+(() => {
+    const modal = document.getElementById('briefing-modal');
+    if (!modal) return;
+    const empty = /^(?:관리자팀이 확인\/처리해야 할 항목이|예정된 휴일이|장비 대여 기록이|미완료된 현장 요청사항이|발주 대기 중인 자재가|반입 대기 중인 자재가|반입이 지연된 자재가|오늘 시작할 항목이|현재 진행 중인 항목이|내일 예정된 항목이|시작이 지연된 항목이) 없습니다\./;
+    const scheduleUrl = '../gongjeong/index.html';
+    function updatePresentation() {
+        const grid = modal.querySelector('.briefing-grid');
+        if (!grid) return;
+        const presenting = modal.classList.contains('briefing-presentation');
+        for (const column of grid.querySelectorAll('.briefing-column')) {
+            const sections = [...column.querySelectorAll('.briefing-section')];
+            for (const section of sections) {
+                const body = section.querySelector('.brief-list-container');
+                const text = body?.textContent.trim() ?? '';
+                section.hidden = presenting && (!text || empty.test(text));
+            }
+            column.hidden = presenting && sections.every(section => section.hidden);
+        }
+        let schedule = modal.querySelector('.briefing-schedule');
+        if (presenting && !schedule) {
+            schedule = document.createElement('section');
+            schedule.className = 'briefing-section briefing-schedule';
+            const heading = document.createElement('div');
+            heading.className = 'briefing-schedule-heading';
+            const title = document.createElement('h3');
+            title.textContent = '공정관리';
+            const link = document.createElement('a');
+            link.href = scheduleUrl;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = '전체 공정표 열기';
+            heading.append(title, link);
+            const frame = document.createElement('iframe');
+            frame.title = '공정관리 공정표 · 오늘부터 7일';
+            frame.src = scheduleUrl + '?view=briefing';
+            schedule.append(heading, frame);
+            grid.after(schedule);
+        }
+        if (schedule) schedule.hidden = !presenting;
+    }
+    new MutationObserver(updatePresentation).observe(modal, {
+        attributes: true,
+        attributeFilter: ['class'],
+        childList: true,
+        subtree: true
+    });
+})();
