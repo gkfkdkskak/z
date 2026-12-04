@@ -2,7 +2,7 @@
 (() => {
     const modal = document.getElementById('briefing-modal');
     if (!modal) return;
-    const empty = /^(?:관리자팀이 확인\/처리해야 할 항목이|예정된 휴일이|장비 대여 기록이|미완료된 현장 요청사항이|발주 대기 중인 자재가|반입 대기 중인 자재가|반입이 지연된 자재가|오늘 시작할 항목이|현재 진행 중인 항목이|내일 예정된 항목이|시작이 지연된 항목이) 없습니다\./;
+    const empty = /^(?:예정된 휴일이|장비 대여 기록이|미완료된 현장 요청사항이|발주 대기 중인 자재가|반입 대기 중인 자재가|반입이 지연된 자재가|오늘 시작할 항목이|현재 진행 중인 항목이|내일 예정된 항목이|시작이 지연된 항목이) 없습니다\./;
     const scheduleUrl = '../gongjeong/index.html';
     function updatePresentation() {
         const grid = modal.querySelector('.briefing-grid');
@@ -13,7 +13,7 @@
             for (const section of sections) {
                 const body = section.querySelector('.brief-list-container');
                 const text = body?.textContent.trim() ?? '';
-                section.hidden = presenting && (!text || empty.test(text));
+                section.hidden = body?.id === 'brief-unacked-list' || (presenting && (!text || empty.test(text)));
             }
             column.hidden = presenting && sections.every(section => section.hidden);
         }
