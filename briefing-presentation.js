@@ -47,7 +47,21 @@
                 speed.add(new Option(name, String(step), step === 2, step === 2));
             }
             speedLabel.append(speed);
-            controls.append(scroll, speedLabel, link);
+            const scrollUp = document.createElement('button');
+            scrollUp.type = 'button';
+            scrollUp.textContent = '↑';
+            scrollUp.setAttribute('aria-label', '공정표 위로 스크롤');
+            const scrollDown = document.createElement('button');
+            scrollDown.type = 'button';
+            scrollDown.textContent = '↓';
+            scrollDown.setAttribute('aria-label', '공정표 아래로 스크롤');
+            const scrollPage = direction => {
+                const target = frame.contentDocument?.scrollingElement;
+                if (target) target.scrollTop += direction * Math.max(100, Math.floor(target.clientHeight * 0.8));
+            };
+            scrollUp.addEventListener('click', () => scrollPage(-1));
+            scrollDown.addEventListener('click', () => scrollPage(1));
+            controls.append(scrollUp, scrollDown, scroll, speedLabel, link);
             heading.append(title, controls);
             let enabled = false;
             let timer;
