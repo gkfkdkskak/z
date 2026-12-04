@@ -13,7 +13,7 @@
             for (const section of sections) {
                 const body = section.querySelector('.brief-list-container');
                 const text = body?.textContent.trim() ?? '';
-                section.hidden = body?.id === 'brief-unacked-list' || (presenting && (!text || empty.test(text)));
+                section.hidden = presenting && (body?.id === 'brief-unacked-list' || !text || empty.test(text));
             }
             column.hidden = presenting && sections.every(section => section.hidden);
         }
@@ -40,7 +40,14 @@
             const label = '자동 스크롤';
             scroll.textContent = label + ' 꺼짐';
             scroll.setAttribute('aria-pressed', 'false');
-            controls.append(scroll, link);
+            const speedLabel = document.createElement('label');
+            speedLabel.textContent = '스크롤 속도 ';
+            const speed = document.createElement('select');
+            for (const [step, name] of [[1, '느리게'], [2, '보통'], [4, '빠르게']]) {
+                speed.add(new Option(name, String(step), step === 2, step === 2));
+            }
+            speedLabel.append(speed);
+            controls.append(scroll, speedLabel, link);
             heading.append(title, controls);
             let enabled = false;
             let timer;
@@ -65,7 +72,7 @@
                     if (limit < 1) return;
                     if (target.scrollTop < limit - 1) {
                         bottomSince = 0;
-                        target.scrollTop += 1;
+                        target.scrollTop += Number(speed.value);
                     } else {
                         bottomSince ||= Date.now();
                         if (Date.now() - bottomSince >= 2500) target.scrollTop = 0;
@@ -82,7 +89,7 @@
             fieldHeading.textContent = '현장관리';
             grid.before(layout);
             field.append(fieldHeading, grid);
-            layout.append(field, schedule);
+            layout.append(schedule, field);
         }
         if (schedule) schedule.hidden = !presenting;
     }
