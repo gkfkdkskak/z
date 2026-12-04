@@ -35,7 +35,16 @@
             frame.title = '공정관리 공정표 · 오늘부터 7일';
             frame.src = scheduleUrl + '?view=briefing';
             schedule.append(heading, frame);
-            grid.after(schedule);
+            const layout = document.createElement('div');
+            layout.className = 'briefing-split';
+            const field = document.createElement('section');
+            field.className = 'briefing-field';
+            const fieldHeading = document.createElement('h3');
+            fieldHeading.className = 'briefing-field-heading';
+            fieldHeading.textContent = '현장관리';
+            grid.before(layout);
+            field.append(fieldHeading, grid);
+            layout.append(field, schedule);
         }
         if (schedule) schedule.hidden = !presenting;
     }
