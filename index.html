@@ -281,7 +281,7 @@
           <h3 style="margin:0;color:#16834b;">🏢 창고 재고 조회 <span style="font-size:.7rem;background:#e7f6ec;border-radius:15px;padding:4px 9px;color:#16834b;vertical-align:middle;">조회 전용</span></h3>
           <button type="button" onclick="document.getElementById('warehouse-modal').style.display='none'" style="background:none;border:0;cursor:pointer;font-size:1.4rem;">×</button>
         </div>
-        <p style="color:#666;font-size:.79rem;margin:0 0 12px;">자재 등록·수정·삭제 및 반입·사용량 처리는 구글 시트에서만 진행합니다. 이 화면은 재고 변경사항을 자동으로 표시합니다.</p>
+        <p style="color:#666;font-size:.79rem;margin:0 0 12px;">자재 등록·수정과 반입·사용량은 구글 시트에서 처리합니다. 자재를 삭제하려면 <a href="https://docs.google.com/spreadsheets/d/1OEn-3LafDe5U_L94K3bW5CLUmysCcR4qy7bCDTgbmTk/edit#gid=1045947446" target="_blank" rel="noopener">창고 관리 시트</a>에서 해당 행을 선택하고 <strong>창고 동기화 → 선택 자재 삭제</strong>를 이용하세요.</p>
         <div class="wh-view-filters">
           <input id="wh-search-input" type="search" placeholder="🔍 품명 · 규격 · 비고 검색" oninput="window.debouncedRenderWarehouse()" style="flex:2;min-width:180px;" />
           <select id="wh-group-filter" onchange="window.updateWarehouseCategoryOptions();window.renderWarehouse()"><option value="">전체 창고</option></select>
