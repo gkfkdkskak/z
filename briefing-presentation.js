@@ -34,7 +34,7 @@
             controls.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px';
             const frame = document.createElement('iframe');
             frame.title = '공정관리 공정표 · 오늘부터 7일';
-            frame.src = scheduleUrl + '?view=briefing&layout=scroll';
+            frame.src = scheduleUrl + '?view=briefing&layout=fixed-dates';
             const scroll = document.createElement('button');
             scroll.type = 'button';
             const label = '자동 스크롤';
@@ -56,7 +56,7 @@
             scrollDown.textContent = '↓';
             scrollDown.setAttribute('aria-label', '공정표 아래로 스크롤');
             const scrollPage = direction => {
-                const target = frame.contentDocument?.scrollingElement;
+                const target = frame.contentDocument?.querySelector('#planner-panel > .scroll');
                 if (target) target.scrollTop += direction * Math.max(100, Math.floor(target.clientHeight * 0.8));
             };
             scrollUp.addEventListener('click', () => scrollPage(-1));
@@ -81,7 +81,7 @@
                         bottomSince = 0;
                         return;
                     }
-                    const target = frame.contentDocument?.scrollingElement;
+                    const target = frame.contentDocument?.querySelector('#planner-panel > .scroll');
                     const limit = target ? target.scrollHeight - target.clientHeight : 0;
                     if (limit < 1) return;
                     if (target.scrollTop < limit - 1) {
